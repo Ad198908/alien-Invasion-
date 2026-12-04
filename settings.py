@@ -34,7 +34,7 @@ class Settings:
         self.bullet_w = 350
         self.bullet_h = 88
         self.bullet_amount = 5
-        self.alien_file = Path.cwd()/'Assets'/ 'images'/ 'enemy_4.png'
+        self.alien_file = Path.cwd()/'Assets'/ 'images'/ 'pest.png'
         self.alien_w = 30
         self.alien_h = 30
         self.fleet_speed = 2

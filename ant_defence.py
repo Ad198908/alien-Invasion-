@@ -14,7 +14,7 @@ from game_stats import GameStats
 from ant import Ant
 from arsenal import Arsenal
 #from alien import Alien
-# from alien_fleet import Alienfleet
+from alien_fleet import Alienfleet
 #from time import sleep
 #from button import Button
 #from hud import HUD
@@ -52,7 +52,7 @@ class AntDefence:
 
 
         self.ant = Ant(self, Arsenal(self))
-        #self.alien_fleet = Alienfleet(self)
+        self.alien_fleet = Alienfleet(self)
         # self.alien_fleet.create_fleet()
 
        # self.play_button = Button(self, 'play')
@@ -64,8 +64,8 @@ class AntDefence:
             self._check_events()
             if self.game_active:  
                 self.ant.update()
-                #self.alien_fleet.update_fleet()
-                #self._check_collisions()
+                self.alien_fleet.update_fleet()
+                self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
@@ -86,7 +86,7 @@ class AntDefence:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
             self.game_stats.update(collisions)
-            self.HUD.update_scores()
+            # self.HUD.update_scores()
 
         if self.alien_fleet.check_destroyed_status():
            
@@ -95,7 +95,7 @@ class AntDefence:
            # update game status level
            self.game_stats.update_level()
            # update HUD view
-           self.HUD.update_level()
+           #self.HUD.update_level()
            
 
 
@@ -134,7 +134,7 @@ class AntDefence:
     def _update_screen(self):
         self.screen.blit(self.bg,(0,0))
         self.ant.draw()
-        # self.alien_fleet.draw()
+        self.alien_fleet.draw()
         #draw Hud
         # self.HUD.draw()
 
