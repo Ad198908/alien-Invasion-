@@ -21,16 +21,16 @@ class Alienfleet:
     def create_fleet(self):
         alien_w = self.settings.alien_w
         alien_h = self.settings.alien_h
-        screen_w = self.settings.screen_w
-        screen_h = self.settings.screen_h
+       # screen_w = self.settings.screen_w
+        #screen_h = self.settings.screen_h
 
-        fleet_w,fleet_h = self.calculate_fleet_size(alien_w, screen_w, alien_h, screen_h)
+        #fleet_w,fleet_h = self.calculate_fleet_size(alien_w, screen_w, alien_h, screen_h)
 
-        x_offset, y_offset = self.calculate_offsets(alien_w, alien_h, screen_w, fleet_w, fleet_h)
+        #x_offset, y_offset = self.calculate_offsets(alien_w, alien_h, screen_w, fleet_w, fleet_h)
 
 
 
-        self._create_rectangle_fleet(alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
+        self._create_wedge_fleet(alien_w, alien_h )#fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
         for row in range(fleet_h):
@@ -40,6 +40,24 @@ class Alienfleet:
             if col % 2 == 0 or row % 2 == 0:
                 continue
             self._create_alien(current_x, current_y)
+
+    def _create_wedge_fleet(self, alien_w, alien_h):
+        pests_in_row = [1,3,5,7,8,9]
+        middle = self.settings.screen_w //2
+        y = 50
+        gap = 7
+        for how_many in pests_in_row:
+            self._add_centered_row(how_many, y, alien_w, middle 
+            )
+            y = y + alien_h + gap
+    def _add_centered_row(self, how_many, y, alien_w, middle):
+        row_width = how_many *alien_w
+        first_x = middle -(row_width //2)
+        for n in range(how_many):
+            x = first_x + (n*alien_w)
+            self._create_alien(x,y)
+    
+         
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
         half_screen = self.settings.screen_h//2
