@@ -41,6 +41,12 @@ class Alien(Sprite):
         self.x += temp_speed * self.fleet.fleet_direction
         self.rect.x = self.x
         self.rect.y = self.y
+
+    def flip_image(self):
+        """
+            Mirror the pest group to flip
+        """
+        self.image = pygame.transform.flip(self.image, True, False)
     def check_edges(self):
         return(self.rect.right>= self.boundries.right or self.rect.left<= self.boundries.left)
        

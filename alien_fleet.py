@@ -95,7 +95,12 @@ class Alienfleet:
             if alien.check_edges():
               self._drop_alien_fleet()
               self.fleet_direction *= -1
+              for member in self.fleet:
+                member.flip_image()
+                member.x += self.settings.fleet_speed * self.fleet_direction
+                member.rect.x = member.x
               break
+    
 
     def _drop_alien_fleet(self):
          for alien in self.fleet:
