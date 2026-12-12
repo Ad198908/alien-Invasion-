@@ -58,7 +58,7 @@ class AntDefence:
         self.alien_fleet = Alienfleet(self)
         self.alien_fleet.create_fleet()
 
-        self.play_button = Button(self, 'play')
+        self.play_button = Button(self, 'Play')
         self.game_active = False
         pygame.mouse.set_visible(True)
         # self.alien = Alien(self,10 ,10)
@@ -121,14 +121,14 @@ class AntDefence:
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
     
-    def _play_bgm():
-        pygame.mixer.music.load(self.settings.bgm_file)
+    def _play_bgm(self):
+        pygame.mixer.music.load(self.settings.bgm_sound)
         pygame.mixer.music.play(-1)
 
 
-    def _play_game_over_music():
+    def _play_game_over_music(self):
         pygame.mixer.music.stop()
-        pygame.mixer.music.load(self.settings.game_over_music)
+        pygame.mixer.music.load(self.settings.game_over_sound)
         pygame.mixer.music.play(-1)
 
     def restart_game(self):
@@ -142,7 +142,7 @@ class AntDefence:
         self.game_active = True
         pygame.mouse.set_visible(False)
         self.HUD.update_level()
-        # self._play_bgm()
+        self._play_bgm()
 
          
     def _update_screen(self):

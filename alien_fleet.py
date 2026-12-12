@@ -104,7 +104,7 @@ class Alienfleet:
 
     def _drop_alien_fleet(self):
          for alien in self.fleet:
-            print('here')
+            # print('here')
              
             alien.y += self.fleet_drop_speed
              

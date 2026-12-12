@@ -18,7 +18,6 @@ class Button:
         )
         self.rect = pygame.Rect(0,0,self.settings.button_w, self.settings.button_h)
         self.rect.center = self.boundaries.center
-        self.rect.bottom = self.boundaries.bottom - 80
         self._prep_msg(msg)
 
     def _prep_msg(self, msg):

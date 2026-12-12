@@ -67,7 +67,7 @@ class HUD:
             self.level_str = f'level:{self.game_stats.level:,.0f}'
             self.level_image = self.font.render(self.level_str, True, self.settings.text_color, None)
             self.level_rect = self.level_image.get_rect()
-            self.level_rect.left = self.boundaries.right - self.padding
+            self.level_rect.left =  self.padding
             self.level_rect.top = self.life_rect.bottom + self.padding
 
         def _draw_lives(self):
