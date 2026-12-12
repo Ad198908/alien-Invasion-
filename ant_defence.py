@@ -16,8 +16,8 @@ from arsenal import Arsenal
 #from alien import Alien
 from alien_fleet import Alienfleet
 #from time import sleep
-#from button import Button
-#from hud import HUD
+from button import Button
+from hud import HUD
 
 
 class AntDefence:
@@ -36,8 +36,7 @@ class AntDefence:
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg = pygame.transform.scale(self.bg,(self.settings.screen_w,self.settings.screen_h))
         self.game_stats = GameStats(self)
-                                    
-                
+        self.HUD = HUD(self)                                
         #self.HUD = HUD(self)
         
         self.running = True
@@ -49,14 +48,19 @@ class AntDefence:
 
         self.impact_sound= pygame.mixer.Sound(self.settings.impact_sound)
         self.impact_sound.set_volume(0.7)
+        
+        self.click_sound = pygame.mixer.Sound(self.settings.click_sound)
+        self.click_sound.set_volume(0.7)
+        pygame.mixer.music.set_volume(0.45)
 
 
         self.ant = Ant(self, Arsenal(self))
         self.alien_fleet = Alienfleet(self)
-        # self.alien_fleet.create_fleet()
+        self.alien_fleet.create_fleet()
 
-       # self.play_button = Button(self, 'play')
-        self.game_active = True
+        self.play_button = Button(self, 'play')
+        self.game_active = False
+        pygame.mouse.set_visible(True)
         # self.alien = Alien(self,10 ,10)
 
     def run_game(self):
@@ -84,9 +88,9 @@ class AntDefence:
         collisions = self.alien_fleet.check_collisions(self.ant.arsenal.arsenal)
         if collisions:
             self.impact_sound.play()
-            self.impact_sound.fadeout(500)
+            # self.impact_sound.fadeout(500)
             self.game_stats.update(collisions)
-            # self.HUD.update_scores()
+            self.HUD.update_scores()
 
         if self.alien_fleet.check_destroyed_status():
            
@@ -95,28 +99,37 @@ class AntDefence:
            # update game status level
            self.game_stats.update_level()
            # update HUD view
-           #self.HUD.update_level()
-           
-
-
-
+           self.HUD.update_level()
+           self._play_bgm()
 
     def _check_game_status(self):
+        self.game_stats.ships_left -= 1
         
         if  self.game_stats.ships_left > 0:
-            self.game_stats.ships_left  -= 1
             self._reset_level()
+            self.HUD.update_scores()
             #sleep(0.5)
         else:
             self.game_active = False
-        print(self.game_stats.ships_left)
+            self.game_stats.save_scores()
+            self._play_game_over_music()
+            pygame.mouse.set_visible(True)
     
     
     def _reset_level(self):
         self.ant.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
+    
+    def _play_bgm():
+        pygame.mixer.music.load(self.settings.bgm_file)
+        pygame.mixer.music.play(-1)
 
+
+    def _play_game_over_music():
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load(self.settings.game_over_music)
+        pygame.mixer.music.play(-1)
 
     def restart_game(self):
         self.settings.initialize__dynamic_settings()
@@ -124,23 +137,24 @@ class AntDefence:
         self.game_stats.reset_stats()
         # update HUD scores
         self.HUD.update_scores()
-        
-        
         self._reset_level()
         self.ant._center_ship()
         self.game_active = True
         pygame.mouse.set_visible(False)
+        self.HUD.update_level()
+        # self._play_bgm()
+
          
     def _update_screen(self):
         self.screen.blit(self.bg,(0,0))
         self.ant.draw()
         self.alien_fleet.draw()
         #draw Hud
-        # self.HUD.draw()
+        self.HUD.draw()
 
-        # if not self.game_active:
-        #     self.play_button.draw()
-        #     pygame.mouse.set_visible(True)
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
@@ -155,12 +169,13 @@ class AntDefence:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                  self._check_keyup_events(event)
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #     self._check_button_clicked()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                self._check_button_clicked()
 
     def _check_button_clicked(self):
         mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_clicked(mouse_pos):
+        if not self.game_active and self.play_button.check_clicked(mouse_pos):
+            self.click_sound.play()
             self.restart_game()
 
 
@@ -179,7 +194,7 @@ class AntDefence:
         elif event.key == pygame.K_SPACE:
             if self.ant.fire():
                 self.laser_sound.play()
-                self.laser_sound.fadeout(250)
+                # self.laser_sound.fadeout(250)
 
                
         elif event.key  == pygame.K_q:

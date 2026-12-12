@@ -15,6 +15,7 @@ class HUD:
             self.game_stats = game.game_stats
             self.font = pygame.font.Font(self.settings.font_file, self.settings.HUD_font_size)
             self.padding = 20
+
             self.update_scores()
             self.setup_life_image()
             self._update_level()
@@ -26,14 +27,12 @@ class HUD:
                                                                         ))
              self.life_rect = self.life_image.get_rect()
         
-                
 
 
         def update_scores(self):
             self._update_max_score()
             self._update_score()
             self._update_hi_score()
-
 
 
         def _update_score(self):
@@ -59,7 +58,10 @@ class HUD:
             self.hi_score_image = self.font.render(hi_score_str, True, self.settings.text_color, None)
             self.hi_score_rect = self.hi_score_image.get_rect()
             self.hi_score_rect.midtop = (self.boundaries.centerx,self.padding)
-        
+
+        def update_level(self):
+            self._update_level()
+       
 
         def _update_level(self):
             self.level_str = f'level:{self.game_stats.level:,.0f}'

@@ -30,6 +30,9 @@ class Settings:
         self.bullet_file = Path.cwd()/'Assets'/'images'/'muzzle_04.png'
         self.laser_sound = Path.cwd()/'Assets'/'sound'/'laser4.ogg'
         self.impact_sound= Path.cwd()/'Assets'/'sound'/'impactSound.mp3'
+        self.click_sound = Path.cwd()/'Assets'/'sound'/'click.wav'
+        self.bgm_sound = Path.cwd()/'Assets'/'sound'/'bgm.wav'
+        self.game_over_sound = Path.cwd()/'Assets'/'sound'/'game_over.wav'
         self.bullet_speed = 7
         self.bullet_w = 350
         self.bullet_h = 88
@@ -43,12 +46,15 @@ class Settings:
 
         self.button_w = 200
         self.button_h = 50
-        self.button_color = (0,135,50)
-
+        self.button_color = (92,64,32)
         self.text_color = (255,255,255)
-        self.button_font_size = 48
+        self.button_font_size = 36
+        self.ui_font_name = "Arial"
         self.HUD_font_size = 20
         self.font_file = Path.cwd()/ 'Assets'/'fonts'/'silkscreen'/'silkscreen-Bold.ttf'
+        self.life_icon_w = 22
+        self.life_icon_h = 22
+
 
     def initialize__dynamic_settings(self):
         self.ship_speed = 5
