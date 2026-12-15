@@ -60,7 +60,7 @@ class HUD:
             self.hi_score_rect.midtop = (self.boundaries.centerx,self.padding)
 
         def update_level(self):
-            self._update_level()
+            self._update_level
        
 
         def _update_level(self):
