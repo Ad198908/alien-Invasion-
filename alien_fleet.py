@@ -27,9 +27,6 @@ class Alienfleet:
         #fleet_w,fleet_h = self.calculate_fleet_size(alien_w, screen_w, alien_h, screen_h)
 
         #x_offset, y_offset = self.calculate_offsets(alien_w, alien_h, screen_w, fleet_w, fleet_h)
-
-
-
         self._create_wedge_fleet(alien_w, alien_h )#fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
